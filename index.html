@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="tg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e14">
+  <meta name="description" content="Донати тез ва боэътимоди алмосҳои Free Fire дар Тоҷикистон.">
+  <title>FF DONAT TJ — Донати Free Fire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;1,900&family=Tektur:wght@700;800;900&display=swap&subset=cyrillic" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0e14;
+      --panel: #141923;
+      --panel-light: #191f2a;
+      --line: #262f40;
+      --white: #fff;
+      --muted: #9da8ba;
+      --pink: #ff0055;
+      --orange: #ff9900;
+      --cyan: #00e5ff;
+      --green: #25d366;
+      --font-body: "Montserrat", "Arial", sans-serif;
+      --font-display: "Tektur", "Montserrat", sans-serif;
+      --clip: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    }
+
+    * { box-sizing: border-box; }
+
+    html { min-width: 320px; scroll-behavior: smooth; background: var(--bg); }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 8% 8%, rgba(255, 0, 85, .08), transparent 34rem),
+        radial-gradient(ellipse at 94% 31%, rgba(0, 229, 255, .08), transparent 32rem),
+        repeating-linear-gradient(135deg, rgba(255,255,255,.012) 0, rgba(255,255,255,.012) 1px, transparent 1px, transparent 7px);
+      font: 600 14px/1.55 var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #vanta-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, input:focus-visible, .upload-zone:focus-within {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .app-shell { width: min(100%, 480px); margin: 0 auto; padding: 18px 16px 34px; }
+    .site-header { position: relative; display: flex; flex-direction: column; align-items: center; padding: 13px 40px 24px; text-align: center; }
+    .sound-toggle {
+      position: absolute;
+      top: 0;
+      right: 0;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: rgba(20,25,35,.88);
+      clip-path: var(--clip);
+      cursor: pointer;
+      transition: border-color .2s, color .2s, transform .2s;
+    }
+    .sound-toggle:hover { color: var(--cyan); border-color: var(--cyan); transform: translateY(-2px); }
+    .sound-toggle svg { width: 20px; height: 20px; }
+    .brand-mark {
+      display: grid;
+      width: 84px;
+      height: 84px;
+      margin-bottom: 12px;
+      place-items: center;
+      border: 2px solid transparent;
+      border-radius: 50%;
+      background: linear-gradient(var(--panel), var(--panel)) padding-box, linear-gradient(140deg, var(--orange), var(--cyan), var(--pink)) border-box;
+      box-shadow: 0 0 28px rgba(0,229,255,.17), inset 0 0 20px rgba(255,153,0,.08);
+    }
+    .brand-mark .brand-logo { display: none; width: 58px; height: 58px; object-fit: contain; }
+    .brand-mark.has-logo .brand-logo { display: block; }
+    .brand-mark.has-logo svg { display: none; }
+    .brand-mark svg { width: 49px; height: 49px; filter: drop-shadow(0 0 8px rgba(0,229,255,.7)); }
+    .brand-title, .section-title, .splash-title {
+      margin: 0;
+      color: #fff;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .brand-title { font-size: clamp(29px, 8vw, 37px); line-height: 1.12; letter-spacing: .035em; text-shadow: 3px 3px 0 #ff0055; }
+    .slant-badge { display: inline-flex; margin-top: 13px; padding: 6px 12px; transform: skewX(-12deg); background: var(--pink); box-shadow: 3px 3px 0 rgba(255,153,0,.75); }
+    .slant-badge span { font-size: 10px; font-weight: 800; letter-spacing: .085em; transform: skewX(12deg); }
+
+    .section { margin-top: 22px; }
+    .section-title { margin: 0 0 13px; font-size: 16px; line-height: 1.35; letter-spacing: .015em; text-shadow: 2px 2px 0 var(--pink); }
+    .section-title .step-no { color: var(--cyan); }
+    .package-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .package-card {
+      position: relative;
+      display: flex;
+      min-height: 124px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 13px 12px 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(25,31,42,.78), rgba(20,25,35,.78));
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      clip-path: var(--clip);
+      text-align: left;
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .package-card:hover { transform: translateY(-2px); border-color: rgba(0,229,255,.65); }
+    .package-card[aria-pressed="true"] {
+      z-index: 1;
+      transform: scale(1.02);
+      border-color: var(--orange);
+      background: linear-gradient(145deg, rgba(35,35,35,.84), rgba(17,26,34,.84));
+      box-shadow: inset 0 0 0 1px rgba(0,229,255,.32), 0 0 19px rgba(0,229,255,.13), 0 0 14px rgba(255,153,0,.12);
+    }
+    .card-top { display: flex; width: 100%; align-items: center; gap: 8px; }
+    .diamond-icon { flex: 0 0 auto; width: 25px; height: 25px; color: var(--cyan); filter: drop-shadow(0 0 5px rgba(0,229,255,.62)); }
+    .package-name { min-width: 0; font-family: var(--font-display); font-size: 14px; font-weight: 800; line-height: 1.25; }
+    .package-sub { display: inline-flex; margin: 5px 0 0 33px; padding: 2px 6px; transform: skewX(-10deg); background: rgba(255,153,0,.15); color: #ffbf5d; font-size: 8px; font-weight: 900; letter-spacing: .04em; }
+    .package-sub span { transform: skewX(10deg); }
+    .price { margin: auto 0 0 33px; padding-top: 9px; color: var(--orange); font-family: var(--font-display); font-size: 15px; font-weight: 900; }
+    .selected-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 3px 6px;
+      transform: skewX(-10deg);
+      background: var(--orange);
+      color: #10131a;
+      font-size: 7px;
+      font-weight: 900;
+      opacity: 0;
+      transition: opacity .16s;
+    }
+    .selected-badge span { display: inline-block; transform: skewX(10deg); }
+    .package-card[aria-pressed="true"] .selected-badge { opacity: 1; }
+    #packages-section.is-invalid .section-title { color: #ffb0c6; }
+    #packages-section.is-invalid .package-card { border-color: rgba(255,0,85,.72); }
+    #receipt-group.is-invalid .upload-zone { border-color: var(--pink); background: rgba(255,0,85,.08); }
+
+    .cyber-panel { padding: 15px; border: 1px solid var(--line); background: rgba(20,25,35,.76); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); clip-path: var(--clip); }
+    .payment-row { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 10px 0; border-bottom: 1px solid rgba(157,168,186,.13); }
+    .payment-row:first-child { padding-top: 0; }
+    .payment-row:last-child { padding-bottom: 0; border-bottom: 0; }
+    .payment-label { display: block; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+    .payment-number { display: block; margin-top: 2px; font-family: var(--font-display); font-size: 13px; font-weight: 800; letter-spacing: .025em; }
+    .copy-button {
+      flex: 0 0 auto;
+      min-height: 34px;
+      padding: 5px 10px;
+      border: 1px solid rgba(0,229,255,.45);
+      background: rgba(0,229,255,.08);
+      color: var(--cyan);
+      font-size: 10px;
+      font-weight: 800;
+      clip-path: var(--clip);
+      cursor: pointer;
+      transition: background .18s, color .18s;
+    }
+    .copy-button:hover { background: var(--cyan); color: #071015; }
+    .recipient { color: var(--orange); font-family: var(--font-display); font-size: 14px; font-weight: 800; }
+
+    .form-group { margin-top: 14px; }
+    .form-group:first-child { margin-top: 0; }
+    .field-label { display: block; margin-bottom: 6px; color: #e7ebf2; font-size: 12px; font-weight: 800; }
+    .text-input {
+      width: 100%;
+      min-height: 45px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: #0e121a;
+      color: var(--white);
+      transition: border-color .18s, box-shadow .18s;
+    }
+    .text-input::placeholder { color: #687487; }
+    .text-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,229,255,.08); outline: none; }
+    .upload-zone {
+      position: relative;
+      display: flex;
+      min-height: 112px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+      border: 1px dashed #46546b;
+      background: rgba(9,13,20,.62);
+      color: var(--muted);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .upload-zone:hover { border-color: var(--cyan); background: rgba(0,229,255,.035); }
+    .upload-zone input { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+    .upload-prompt { display: grid; justify-items: center; gap: 5px; font-size: 11px; }
+    .upload-prompt svg { width: 27px; height: 27px; color: var(--cyan); }
+    .receipt-preview { display: none; width: 100%; align-items: center; gap: 12px; text-align: left; }
+    .receipt-preview img { width: 58px; height: 72px; border: 1px solid var(--line); object-fit: cover; }
+    .receipt-info { min-width: 0; }
+    .receipt-name { display: block; max-width: 270px; overflow: hidden; color: var(--white); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .change-file { display: inline-block; margin-top: 5px; color: var(--cyan); font-size: 10px; font-weight: 800; }
+    .upload-zone.has-file .upload-prompt { display: none; }
+    .upload-zone.has-file .receipt-preview { display: flex; }
+    .helper-note { margin: 10px 0 0; padding: 9px 10px; border-left: 2px solid var(--orange); background: rgba(255,153,0,.08); color: #ffd28b; font-size: 10px; line-height: 1.55; }
+    .order-summary { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-top: 20px; padding: 12px; border: 1px solid rgba(0,229,255,.25); background: rgba(0,229,255,.055); clip-path: var(--clip); font-size: 10px; }
+    .summary-name { overflow-wrap: anywhere; color: #dce5ef; }
+    .summary-price { flex: 0 0 auto; color: var(--cyan); font-family: var(--font-display); font-size: 12px; font-weight: 900; text-align: right; }
+    .submit-button {
+      display: flex;
+      width: 100%;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 10px;
+      padding: 10px;
+      transform: skewX(-5deg);
+      border: 0;
+      background: linear-gradient(100deg, #25d366, #128c7e);
+      box-shadow: 0 7px 22px rgba(37,211,102,.2);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-style: italic;
+      font-weight: 900;
+      cursor: pointer;
+      transition: filter .2s, transform .2s;
+    }
+    .submit-button > * { transform: skewX(5deg); }
+    .submit-button:hover { filter: brightness(1.1); transform: skewX(-5deg) translateY(-2px); }
+    .submit-button:active { transform: skewX(-5deg) scale(.99); }
+    .submit-button svg { width: 23px; height: 23px; flex: 0 0 auto; }
+    .error-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 12px;
+      border: 1px solid rgba(255,0,85,.6);
+      background: rgba(255,0,85,.12);
+      color: #ffb0c6;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .error-banner.visible { display: block; }
+    .is-invalid { border-color: var(--pink) !important; box-shadow: 0 0 0 2px rgba(255,0,85,.13); }
+    .shake { animation: shake .38s ease; }
+    @keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+    .toast {
+      position: fixed;
+      z-index: 20;
+      top: 14px;
+      left: 50%;
+      width: max-content;
+      max-width: calc(100% - 32px);
+      padding: 11px 15px;
+      transform: translate(-50%, -16px);
+      border: 1px solid rgba(0,229,255,.5);
+      background: #141923;
+      box-shadow: 0 8px 26px rgba(0,0,0,.4);
+      color: #dffcff;
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.visible { transform: translate(-50%, 0); opacity: 1; }
+    .toast.error { border-color: var(--pink); color: #ffc0d2; }
+    .site-footer { margin-top: 22px; color: #697487; font-size: 9px; text-align: center; }
+
+    .splash {
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #07090d;
+      animation: splash-exit .4s ease-in 1.8s forwards;
+    }
+    .splash-emblem {
+      display: grid;
+      width: 100px;
+      height: 100px;
+      place-items: center;
+      border: 2px solid transparent;
+      border-radius: 50%;
+      background: linear-gradient(#101720,#101720) padding-box, linear-gradient(135deg,var(--cyan),var(--orange)) border-box;
+      box-shadow: 0 0 24px rgba(0,229,255,.3), 0 0 45px rgba(255,153,0,.16);
+      animation: emblem-arrive .8s cubic-bezier(.16,.84,.35,1) both, pulse-ring .9s .2s ease-out infinite;
+    }
+    .splash-emblem .brand-logo { display: none; width: 64px; height: 64px; object-fit: contain; }
+    .splash-emblem.has-logo .brand-logo { display: block; }
+    .splash-emblem.has-logo svg { display: none; }
+    .splash-emblem svg { width: 55px; height: 55px; color: var(--cyan); }
+    .splash-title {
+      margin-top: 22px;
+      font-size: clamp(34px, 10vw, 48px);
+      letter-spacing: .04em;
+      text-shadow: 3px 3px 0 var(--pink), 0 0 18px rgba(255,0,85,.55);
+      animation: title-arrive .7s .6s cubic-bezier(.16,.84,.35,1) both;
+    }
+    .splash-caption { margin-top: 9px; color: var(--orange); font-size: 10px; font-weight: 800; letter-spacing: .25em; }
+    @keyframes emblem-arrive { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @keyframes pulse-ring { 50% { box-shadow: 0 0 32px rgba(0,229,255,.55), 0 0 54px rgba(255,153,0,.27); } }
+    @keyframes title-arrive { from { transform: translateX(-70px); filter: blur(8px); opacity: 0; } to { transform: translateX(0); filter: blur(0); opacity: 1; } }
+    @keyframes splash-exit { to { transform: translateY(-18px); opacity: 0; visibility: hidden; } }
+
+    @media (min-width: 520px) {
+      .app-shell { padding-top: 24px; }
+      .section { margin-top: 26px; }
+      .package-card { min-height: 132px; padding: 15px; }
+      .section-title { font-size: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .splash { animation-delay: 0s; }
+    }
+  </style>
+</head>
+<body>
+  <div id="vanta-bg" aria-hidden="true"></div>
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-emblem">
+      <img class="brand-logo" alt="Логотипи FF DONAT TJ">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 5 54 22 45 52 32 59 19 52 10 22 32 5Z" stroke="currentColor" stroke-width="2.5"/>
+        <path d="m32 5 1 54M10 22l22 4 22-4M19 52l13-26 13 26" stroke="#ff9900" stroke-width="2"/>
+        <path d="m33 15-9 19h8l-2 14 12-21h-9l3-12Z" fill="#ff9900"/>
+      </svg>
+    </div>
+    <h1 class="splash-title">FF DONAT TJ</h1>
+    <div class="splash-caption">DIAMOND TOP-UP • TAJIKISTAN</div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <main class="app-shell">
+    <header class="site-header">
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Хомӯш кардани садо" aria-pressed="true" title="Садо фаъол">
+        <svg id="sound-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+        </svg>
+      </button>
+      <div class="brand-mark" aria-label="Нишони алмос">
+        <img class="brand-logo" alt="Логотипи FF DONAT TJ">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 5 54 22 45 52 32 59 19 52 10 22 32 5Z" stroke="#00e5ff" stroke-width="2.5"/>
+          <path d="m32 5 1 54M10 22l22 4 22-4M19 52l13-26 13 26" stroke="#ff9900" stroke-width="2"/>
+          <path d="m33 15-9 19h8l-2 14 12-21h-9l3-12Z" fill="#ff0055"/>
+        </svg>
+      </div>
+      <h1 class="brand-title">FF DONAT TJ</h1>
+      <div class="slant-badge"><span>ДОНАТИ ТЕЗ ВА БОЭЪТИМОД 24/7</span></div>
+    </header>
+
+    <form id="order-form" novalidate>
+      <section class="section" id="packages-section" aria-labelledby="packages-heading">
+        <h2 class="section-title" id="packages-heading"><span class="step-no">1.</span> МИҚДОРИ АЛМАЗРО ИНТИХОБ КУНЕД:</h2>
+        <div class="package-grid" id="package-grid" role="group" aria-label="Интихоби баста"></div>
+      </section>
+
+      <section class="section" aria-labelledby="payment-heading">
+        <h2 class="section-title" id="payment-heading"><span class="step-no">2.</span> БА ИН РАҚАМ ПАРДОХТ КУНЕД:</h2>
+        <div class="cyber-panel">
+          <div class="payment-row">
+            <div><span class="payment-label">ДУШАНБЕ СИТИ (DC)</span><span class="payment-number">+992 889 006 148</span></div>
+            <button class="copy-button" type="button" data-copy="+992 889 006 148">Нусха</button>
+          </div>
+          <div class="payment-row">
+            <div><span class="payment-label">ҚАБУЛКУНАНДА</span><span class="recipient">ALAMBI K.A</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="player-section" aria-labelledby="player-heading">
+        <h2 class="section-title" id="player-heading"><span class="step-no">3.</span> МАЪЛУМОТИ ХУДРО ВОРИД КУНЕД:</h2>
+        <div class="cyber-panel">
+          <div class="form-group">
+            <label class="field-label" for="player-name">Номи шумо (дар бозӣ):</label>
+            <input class="text-input" id="player-name" name="playerName" type="text" maxlength="60" autocomplete="nickname" placeholder="Масалан: TJ_KING_FF">
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="player-id">ID-и аккаунти Free Fire:</label>
+            <input class="text-input" id="player-id" name="playerId" type="text" inputmode="numeric" maxlength="24" autocomplete="off" placeholder="Масалан: 1234567890">
+          </div>
+          <div class="form-group" id="receipt-group">
+            <span class="field-label">Акси чеки пардохтро бор кунед:</span>
+            <label class="upload-zone" id="upload-zone" for="receipt">
+              <input id="receipt" name="receipt" type="file" accept="image/*" aria-label="Акси чеки пардохтро бор кунед">
+              <span class="upload-prompt">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M5 14v5h14v-5"/></svg>
+                <span>Барои бор кардани акси чек ламс кунед</span>
+                <span>PNG, JPG ё WEBP</span>
+              </span>
+              <span class="receipt-preview">
+                <img id="receipt-image" alt="Пешнамоиши акси чек">
+                <span class="receipt-info"><span class="receipt-name" id="receipt-name"></span><span class="change-file">Иваз кардан</span></span>
+              </span>
+            </label>
+            <p class="helper-note">⚠️ Эзоҳ: Пас аз кушода шудани Ватсап, акси чекро дар чат замима (отправить) кунед.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="order-summary" aria-live="polite">
+        <span class="summary-name" id="summary-name">Интихоб: баста интихоб нашудааст</span>
+        <span class="summary-price" id="summary-price">Нарх: — сомонӣ</span>
+      </div>
+      <div class="error-banner" id="error-banner" role="alert"></div>
+      <button class="submit-button" type="submit">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.88 11.88 0 0 0 12.06 0C5.48 0 .13 5.35.13 11.93c0 2.1.55 4.15 1.59 5.96L.03 24l6.26-1.64a11.9 11.9 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.93-11.93a11.86 11.86 0 0 0-3.48-8.42ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.72.98.99-3.63-.23-.37a9.88 9.88 0 0 1-1.52-5.26c0-5.47 4.45-9.92 9.92-9.92a9.86 9.86 0 0 1 7.02 2.91 9.87 9.87 0 0 1 2.9 7.03c0 5.47-4.45 9.92-9.94 9.92Zm5.45-7.43c-.3-.15-1.77-.87-2.05-.97-.28-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.49-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.38-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+        <span>ИРСОЛ БА ВАТСАПИ АДМИН ➔</span>
+      </button>
+    </form>
+    <footer class="site-footer">FF DONAT TJ · Хизматрасонии донат барои бозигарони Тоҷикистон</footer>
+  </main>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.halo.min.js"></script>
+  <script>
+    const ADMIN_WHATSAPP = "992889006148";
+    const BRAND_LOGO_PATH = "./logo.png";
+
+    const packages = [
+      { name: "100 + 10 Алмаз", bonus: "БОНУС +10", price: 12 },
+      { name: "310 + 31 Алмаз", bonus: "БОНУС +31", price: 35 },
+      { name: "520 + 52 Алмаз", bonus: "БОНУС +52", price: 58 },
+      { name: "1060 + 106 Алмаз", bonus: "БОНУС +106", price: 115 },
+      { name: "2180 + 218 Алмаз", bonus: "БОНУС +218", price: 225 },
+      { name: "Ваучери Ҳафтаина", bonus: "ВАУЧЕР", price: 22 },
+      { name: "Ваучери Моҳона", bonus: "ВАУЧЕР", price: 95 },
+      { name: "Level Up Pass", bonus: "PASS", price: 18 }
+    ];
+
+    const diamondSvg = '<svg class="diamond-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m7 5-5 8 14 17L30 13l-5-8H7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m2 13 28 0M7 5l4 8 5 17 5-17 4-8M7 5l9 8 9-8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    const packageGrid = document.getElementById("package-grid");
+    const summaryName = document.getElementById("summary-name");
+    const summaryPrice = document.getElementById("summary-price");
+    const form = document.getElementById("order-form");
+    const playerName = document.getElementById("player-name");
+    const playerId = document.getElementById("player-id");
+    const receiptInput = document.getElementById("receipt");
+    const uploadZone = document.getElementById("upload-zone");
+    const receiptImage = document.getElementById("receipt-image");
+    const receiptName = document.getElementById("receipt-name");
+    const errorBanner = document.getElementById("error-banner");
+    const toast = document.getElementById("toast");
+    const soundToggle = document.getElementById("sound-toggle");
+    let selectedPackage = null;
+    let soundEnabled = true;
+    let audioContext = null;
+    let toastTimer;
+    let previewUrl = null;
+
+    function renderPackages() {
+      packages.forEach((item, index) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "package-card";
+        card.setAttribute("aria-pressed", "false");
+        card.dataset.packageIndex = String(index);
+        card.innerHTML = '<span class="card-top">' + diamondSvg +
+          '<span class="package-name"></span></span><span class="package-sub"><span></span></span>' +
+          '<span class="price"></span><span class="selected-badge"><span>ИНТИХОБ ШУД ✓</span></span>';
+        card.querySelector(".package-name").textContent = item.name;
+        card.querySelector(".package-sub span").textContent = item.bonus;
+        card.querySelector(".price").textContent = item.price + " сомонӣ";
+        packageGrid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".brand-logo").forEach(image => {
+      image.addEventListener("load", () => image.parentElement.classList.add("has-logo"), { once: true });
+      image.addEventListener("error", () => image.removeAttribute("src"), { once: true });
+      image.src = BRAND_LOGO_PATH;
+    });
+
+    function unlockAudio() {
+      if (!soundEnabled || audioContext) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        audioContext = new AudioContextClass();
+        if (audioContext.state === "suspended") audioContext.resume();
+      }
+    }
+
+    function tone(frequency, endFrequency, duration, type, volume, delay) {
+      if (!soundEnabled || !audioContext) return;
+      const start = audioContext.currentTime + (delay || 0);
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = type;
+      oscillator.frequency.setValueAtTime(frequency, start);
+      if (endFrequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency, start + duration);
+      gain.gain.setValueAtTime(.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + .008);
+      gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration + .015);
+    }
+
+    function playSound(kind) {
+      if (!soundEnabled || !audioContext) return;
+      if (kind === "card") {
+        tone(1150, 420, .09, "triangle", .13, 0);
+        tone(2200, 900, .035, "sine", .055, 0);
+      } else if (kind === "copy") {
+        tone(740, 980, .11, "sine", .09, 0);
+        tone(990, 1320, .14, "sine", .08, .13);
+      } else if (kind === "tick") {
+        tone(820, 560, .055, "sine", .035, 0);
+      } else if (kind === "confirm") {
+        tone(105, 48, .3, "sine", .2, 0);
+        tone(440, 660, .23, "triangle", .075, .07);
+        tone(554, 830, .27, "triangle", .065, .13);
+        tone(659, 990, .3, "sine", .06, .19);
+      } else if (kind === "error") {
+        tone(190, 85, .28, "sawtooth", .09, 0);
+        tone(145, 95, .25, "square", .035, .06);
+      }
+    }
+
+    function showToast(message, isError) {
+      window.clearTimeout(toastTimer);
+      toast.textContent = message;
+      toast.classList.toggle("error", Boolean(isError));
+      toast.classList.add("visible");
+      toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
+    }
+
+    function selectPackage(index) {
+      selectedPackage = packages[index];
+      packageGrid.querySelectorAll(".package-card").forEach((card, cardIndex) => {
+        card.setAttribute("aria-pressed", String(cardIndex === index));
+      });
+      summaryName.textContent = "Интихоб: " + selectedPackage.name;
+      summaryPrice.textContent = "Нарх: " + selectedPackage.price + " сомонӣ";
+      document.getElementById("packages-section").classList.remove("is-invalid");
+      errorBanner.classList.remove("visible");
+      playSound("card");
+    }
+
+    function markInvalid(element) {
+      element.classList.add("is-invalid", "shake");
+      window.setTimeout(() => element.classList.remove("shake"), 450);
+    }
+
+    function clearInvalid(event) {
+      event.currentTarget.classList.remove("is-invalid");
+      errorBanner.classList.remove("visible");
+    }
+
+    function showValidationError(message, target) {
+      playSound("error");
+      errorBanner.textContent = message;
+      errorBanner.classList.add("visible");
+      markInvalid(target);
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    async function copyNumber(value, button) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+        } else {
+          const temporaryInput = document.createElement("textarea");
+          temporaryInput.value = value;
+          temporaryInput.setAttribute("readonly", "");
+          temporaryInput.style.position = "fixed";
+          temporaryInput.style.opacity = "0";
+          document.body.appendChild(temporaryInput);
+          temporaryInput.select();
+          const copied = document.execCommand("copy");
+          temporaryInput.remove();
+          if (!copied) throw new Error("Clipboard copy was rejected");
+        }
+        playSound("copy");
+        const originalText = button.textContent;
+        button.textContent = "Нусха шуд ✓";
+        showToast("Рақам нусха шуд: " + value, false);
+        window.setTimeout(() => { button.textContent = originalText; }, 1800);
+      } catch (error) {
+        showToast("Нусхабардорӣ нашуд. Рақамро дастӣ нусха кунед.", true);
+      }
+    }
+
+    function showReceipt(file) {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(file);
+      receiptImage.src = previewUrl;
+      receiptName.textContent = file.name;
+      uploadZone.classList.add("has-file");
+      uploadZone.classList.remove("is-invalid");
+      errorBanner.classList.remove("visible");
+    }
+
+    packageGrid.addEventListener("click", event => {
+      const card = event.target.closest(".package-card");
+      if (card) selectPackage(Number(card.dataset.packageIndex));
+    });
+
+    document.addEventListener("pointerdown", unlockAudio, { once: true });
+    document.addEventListener("keydown", unlockAudio, { once: true });
+    document.querySelectorAll("input").forEach(input => input.addEventListener("focus", () => playSound("tick")));
+    document.querySelectorAll(".copy-button").forEach(button => {
+      button.addEventListener("click", () => copyNumber(button.dataset.copy, button));
+    });
+    soundToggle.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById("sound-icon");
+      soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+      soundToggle.setAttribute("aria-label", soundEnabled ? "Хомӯш кардани садо" : "Фаъол кардани садо");
+      soundToggle.title = soundEnabled ? "Садо фаъол" : "Садо хомӯш";
+      icon.innerHTML = soundEnabled
+        ? '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'
+        : '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m17 9 5 6m0-6-5 6"/>';
+      if (soundEnabled) unlockAudio();
+    });
+    receiptInput.addEventListener("click", () => playSound("tick"));
+    receiptInput.addEventListener("change", () => {
+      const file = receiptInput.files && receiptInput.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        receiptInput.value = "";
+        showValidationError("Лутфан акси чеки пардохтро интихоб кунед.", document.getElementById("receipt-group"));
+        return;
+      }
+      playSound("tick");
+      showReceipt(file);
+    });
+    playerName.addEventListener("input", clearInvalid);
+    playerId.addEventListener("input", clearInvalid);
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      errorBanner.classList.remove("visible");
+      packageGrid.querySelectorAll(".is-invalid").forEach(node => node.classList.remove("is-invalid"));
+      if (!selectedPackage) {
+        showValidationError("Аввал баста ё миқдори алмосро интихоб кунед.", document.getElementById("packages-section"));
+        return;
+      }
+      if (!playerName.value.trim()) {
+        showValidationError("Лутфан номи худро дар бозӣ ворид кунед.", playerName);
+        playerName.focus({ preventScroll: true });
+        return;
+      }
+      if (!playerId.value.trim()) {
+        showValidationError("Лутфан ID-и аккаунти Free Fire-ро ворид кунед.", playerId);
+        playerId.focus({ preventScroll: true });
+        return;
+      }
+      if (!receiptInput.files || !receiptInput.files[0]) {
+        showValidationError("Лутфан акси чеки пардохтро бор кунед.", document.getElementById("receipt-group"));
+        return;
+      }
+      const message = [
+        "🔥 ФАРМОИШИ НАВ — FF DONAT TJ 🔥",
+        "",
+        "💎 Баста: " + selectedPackage.name,
+        "💰 Маблағ: " + selectedPackage.price + " сомонӣ",
+        "👤 Ном дар бозӣ: " + playerName.value.trim(),
+        "🆔 ID-и аккаунт: " + playerId.value.trim(),
+        "",
+        "📸 Акси чеки пардохтро ҳоло мефиристам:"
+      ].join("\n");
+      playSound("confirm");
+      const whatsappUrl = "https://wa.me/" + ADMIN_WHATSAPP + "?text=" + encodeURIComponent(message);
+      window.setTimeout(() => window.location.assign(whatsappUrl), 280);
+    });
+
+    renderPackages();
+
+    window.addEventListener("load", () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!window.VANTA || !window.VANTA.HALO || !window.THREE) {
+        console.error("Vanta HALO background could not load; using the static background fallback.");
+        return;
+      }
+      try {
+        window.VANTA.HALO({
+          el: "#vanta-bg",
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false,
+          minHeight: 200,
+          minWidth: 200,
+          baseColor: 0xff5500,
+          backgroundColor: 0x0b0e14,
+          amplitudeFactor: 1.3,
+          yOffset: 0.01,
+          size: 1.9
+        });
+      } catch (error) {
+        console.error("Vanta HALO background initialization failed; using the static background fallback.", error);
+      }
+    });
+  </script>
+</body>
+</html>
